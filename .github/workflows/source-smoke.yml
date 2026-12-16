@@ -1,0 +1,25 @@
+name: Source smoke
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  source-smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run model-free Core protocol suite
+        working-directory: core
+        run: |
+          python -B cpu_suite.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B chat.py --help
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B service.py --help
+      - name: Verify Compact source entry points
+        working-directory: compact-preview
+        run: |
+          python -B tools/bootstrap.py --help
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B serve_compact.py --help

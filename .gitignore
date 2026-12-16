@@ -1,0 +1,17 @@
+**/out/
+**/__pycache__/
+*.pyc
+*.gguf
+*.strata
+*.safetensors
+*.dll
+*.exe
+*.obj
+*.zip
+*.tar.gz
+*.log
+*.receipt
+.env
+
+# Local synthetic test receipts
+/core/*.json
